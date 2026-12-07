@@ -1,0 +1,11 @@
+请在这台 Windows 电脑上帮我部署 Codex Passport。设备是已经在设置中重置的 AI Passport，已通过 USB 数据线接入。我授权你安装所需环境、Windows 服务、MCP 和钩子，完成 USB 配网、会话绑定和联机验收。设备已带本项目固件，直接配对。钩子由我亲自点击信任。
+
+先在当前目录或下载目录找到 CodexPassport-Deployment.zip 或其解压目录，核对 README.md、Setup-NewPC.ps1、CodexPassport.exe 均存在。若找不到完整包，向我索取。检查 64 位 Windows、.NET Framework 4.8 或兼容更新版、可用的中文朗读语音、登录的 Codex 和 codex --version、codex queue --help。自行从官方来源补齐缺少的必要环境。若 codex 未在 PATH，先检查桌面版安装目录的 bin。此设备重新配网不需要 ESP-IDF 或 Python。需要账户登录、UAC 或重启时告诉我具体一步，并在完成后继续。
+
+枚举 USB 串口，确认 Passport 的实际 COM 号；从有默认网关的活动网卡选出这台电脑可供 Passport 访问的局域网 IPv4。请核对两者，遇到多个合理候选才问我。检查该家庭或办公网络为专用网络；若需要更改网络类别，先向我确认。使用当前运行 Codex 的日常用户 SID。
+
+环境就绪后，请提示我输入 2.4 GHz Wi-Fi 名称、密码和豆包语音 API Key。在可见的管理员 Windows PowerShell 窗口，从解压目录启动 Setup-NewPC.ps1，传入经确认的 -Port、-ComputerIP 和 -UserSid。我会在该窗口输入这三项，密码和 Key 用隐藏输入。请自己启动并等待这个窗口，把输入留在本机。脚本会安装并启动服务、用 Windows DPAPI 保存豆包 Key，然后通过 USB 写入 Wi-Fi 与这台新电脑的配对信息。脚本收到设备回执时显示 “Paired. The device is restarting.”，请检查脚本退出码，再检查设备是否上线。
+
+回到平时运行 Codex 的用户，执行 Connect-Codex.ps1，保留其他 MCP 和钩子。在当前本地 Codex 对话中核实实际会话 UUID 与项目目录，运行已安装的 CodexPassport.exe bind-voice <原会话UUID> <项目目录>。若当前会话不能加载刚注册的 MCP，提示我重新打开本对话或开始新对话，并在实际使用的对话重新绑定。请提醒我在 /hooks 中亲自审阅并信任四个 Codex Passport 钩子。
+
+用 Get-Service CodexPassport 检查服务 Running，用安装目录下的 CodexPassport.exe status 检查 online=true、voice=true、provider=doubao。等待设备重启联网，并发一条中文消息验证提示音、朗读和完成通知。让我在设备上选一次选项；再长按 OK，听到短音后说一句中文，核对后发送，检查原对话确实收到。遇到问题请按具体报错修复，告诉我最终通过了哪些步骤。请保留旧电脑上的一切数据。
